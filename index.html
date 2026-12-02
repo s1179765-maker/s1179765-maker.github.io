@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html data-page-node-id="WbcDVCmmlqBSwBzQQelD8b" lang="zh-CN"><head data-page-node-id="8UUHDSpaz3wAd7QCliYtTJ">
+<meta data-page-node-id="ljzAaINwx9RZ1zouEnJzeZ" charset="UTF-8">
+<meta data-page-node-id="Pn91fYi4M68XtM6lXyUmsv" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="R0XwS5MHpFkQjlXS8UpqbK" data-pnid-children="8pEXntOKfJuxpDx7r71sGZ">从算法执行到责任判断｜INT6140 个人 ePortfolio</title>
+<style data-page-node-id="y82Vqo9Q3RHIer1TGT1lHq" data-pnid-children="AEMx70fJRqSbrxfMqDxULy">
+:root{
+  --ink:#16263a; --ink-soft:#4a5b70; --muted:#7d8a99;
+  --paper:#f6f7f4; --card:#ffffff; --line:#e4e8e6;
+  --navy:#123a5c; --teal:#16867c; --teal-bg:#e6f4f1;
+  --amber:#b5761a; --amber-bg:#fdf3e2;
+  --red:#b04a3f; --red-bg:#fbeceb;
+  --shadow:0 2px 18px rgba(18,58,92,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.nav,.tag,.kicker,.small,.figcap,.toc,.decl-label{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+a{color:var(--teal); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.wrap{max-width:1240px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:236px 1fr; gap:44px}
+nav.toc{position:sticky; top:0; align-self:start; height:100vh; padding:48px 0 30px; overflow-y:auto}
+nav.toc .brand{font-size:12px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; margin-bottom:8px}
+nav.toc .brand b{display:block; color:var(--navy); font-size:15px; letter-spacing:.02em; margin-top:4px}
+nav.toc ul{list-style:none; padding:0; margin:26px 0 0; border-left:2px solid var(--line)}
+nav.toc li{margin:0}
+nav.toc a{display:block; padding:9px 0 9px 16px; margin-left:-2px; border-left:2px solid transparent; color:var(--ink-soft); font-size:13.5px; line-height:1.5}
+nav.toc a:hover,nav.toc a.active{border-left-color:var(--teal); color:var(--teal); text-decoration:none; background:linear-gradient(90deg,var(--teal-bg),transparent)}
+nav.toc .foot{margin-top:30px; font-size:11.5px; color:var(--muted); line-height:1.7; border-top:1px solid var(--line); padding-top:16px}
+main{padding:34px 0 90px; min-width:0}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#123a5c 0%,#1b5673 55%,#16867c 100%); color:#fff; border-radius:18px; padding:50px 52px 44px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.hero:after{content:""; position:absolute; right:-70px; top:-70px; width:300px; height:300px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 90px rgba(255,255,255,.03)}
+.hero .kicker{font-size:12px; letter-spacing:.2em; opacity:.8; text-transform:uppercase}
+.hero .author{margin-top:16px; font-size:16px; color:rgba(255,255,255,.96); letter-spacing:.06em}
+.hero .author b{font-weight:600; color:#fff}
+.hero .author span{opacity:.78; font-size:13.5px; margin-left:16px; letter-spacing:.02em}
+.hero h1{font-size:31px; line-height:1.45; margin:16px 0 18px; font-weight:700; letter-spacing:.01em; max-width:760px}
+.hero .thesis{font-size:15px; line-height:1.9; max-width:740px; color:rgba(255,255,255,.92); border-left:3px solid rgba(255,255,255,.5); padding-left:18px}
+.hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+.hero .meta span{font-size:12px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); padding:5px 12px; border-radius:20px}
+
+/* Generic section */
+section.module{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:40px 46px; margin-top:28px; box-shadow:var(--shadow)}
+.mod-head{display:flex; align-items:baseline; gap:16px; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:26px}
+.mod-num{font-family:Georgia,serif; font-size:40px; color:var(--teal); line-height:1; font-weight:700}
+.mod-head h2{font-size:23px; margin:0; color:var(--navy); line-height:1.4}
+.mod-head .en{display:block; font-size:11.5px; color:var(--muted); letter-spacing:.05em; font-weight:400; margin-top:4px}
+.mod-head .pct{margin-left:auto; font-size:11.5px; color:var(--amber); background:var(--amber-bg); padding:5px 11px; border-radius:14px; white-space:nowrap}
+h3{font-size:17.5px; color:var(--navy); margin:30px 0 12px; line-height:1.5}
+h3:first-of-type{margin-top:0}
+h4{font-size:15px; color:var(--ink); margin:20px 0 8px}
+p{margin:0 0 15px; text-align:justify}
+strong{color:var(--navy); font-weight:700}
+.lead{font-size:16.5px; color:var(--ink-soft)}
+.small{font-size:13px; color:var(--muted)}
+
+/* Components */
+.tag{display:inline-block; font-size:11.5px; padding:3px 10px; border-radius:12px; background:var(--teal-bg); color:var(--teal); margin-right:6px}
+.tag.amber{background:var(--amber-bg); color:var(--amber)}
+.tag.red{background:var(--red-bg); color:var(--red)}
+.callout{border-left:3px solid var(--teal); background:var(--teal-bg); padding:15px 20px; border-radius:0 10px 10px 0; margin:20px 0; font-size:14.5px; line-height:1.8}
+.callout.amber{border-color:var(--amber); background:var(--amber-bg)}
+.callout .lbl{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:4px}
+.callout.amber .lbl{color:var(--amber)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:20px 0}
+.box{border:1px solid var(--line); border-radius:12px; padding:18px 20px; background:#fcfdfc}
+.box h4{margin:0 0 8px; font-size:14px}
+.box p{font-size:13.5px; margin:0; color:var(--ink-soft)}
+.box.old{border-top:3px solid #9aa7b3}
+.box.new{border-top:3px solid var(--teal)}
+
+/* Figures */
+figure{margin:26px 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+figure svg{display:block; width:100%; height:auto}
+.figcap{font-size:12.5px; color:var(--muted); padding:12px 18px; border-top:1px solid var(--line); background:#fafbfa; line-height:1.7}
+.figcap b{color:var(--navy)}
+
+/* Pain point cards */
+.pains{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0}
+.pain{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff}
+.pain .t{font-weight:700; color:var(--red); font-size:14.5px; display:flex; align-items:center; gap:8px}
+.pain .t .n{font-family:Georgia,serif; font-size:20px}
+.pain p{font-size:13.3px; margin:8px 0 0; color:var(--ink-soft)}
+.mech{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:22px 0}
+.mech .m{border:1px solid var(--line); border-radius:12px; padding:18px 20px; background:linear-gradient(180deg,#fff,#fbfdfc); position:relative}
+.mech .m .idx{position:absolute; top:14px; right:16px; font-family:Georgia,serif; font-size:26px; color:var(--teal-bg); font-weight:700}
+.mech .m h4{margin:0 0 6px; color:var(--teal); font-size:15px}
+.mech .m p{font-size:13.4px; margin:0; color:var(--ink-soft)}
+
+/* Timeline / roadmap */
+.road{position:relative; padding-left:30px; margin:24px 0}
+.road:before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--line)}
+.phase{position:relative; margin-bottom:22px}
+.phase:before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--teal); border:3px solid #fff; box-shadow:0 0 0 2px var(--teal)}
+.phase h4{margin:0 0 3px; color:var(--navy); font-size:15.5px}
+.phase .when{font-size:11.5px; color:var(--amber); font-weight:700; letter-spacing:.05em}
+.phase p{font-size:13.6px; margin:6px 0 0; color:var(--ink-soft)}
+.refl{border-left:3px solid var(--line); padding-left:22px; margin:20px 0}
+.refl .step{position:relative; margin-bottom:20px}
+.refl .step:before{content:""; position:absolute; left:-27px; top:8px; width:9px; height:9px; border-radius:50%; background:#9aa7b3}
+.refl .step.hit:before{background:var(--teal)}
+.refl .step h4{margin:0 0 4px; font-size:14.5px}
+.refl .step p{font-size:13.5px; margin:0; color:var(--ink-soft)}
+
+/* Declaration */
+.decl{background:#fffdf8; border:1px solid #ecdfc7; border-radius:16px; padding:34px 40px; margin-top:28px}
+.decl h2{color:var(--amber); font-size:20px; margin:0 0 18px}
+.decl table{width:100%; border-collapse:collapse; font-size:13.5px}
+.decl th,.decl td{border:1px solid #ecdfc7; padding:10px 13px; text-align:left; vertical-align:top}
+.decl th{background:#faf3e6; color:#7a5314; font-weight:700; white-space:nowrap}
+.decl td{color:var(--ink-soft)}
+.decl .note{font-size:12.5px; color:#8a7048; margin:14px 0 0}
+
+/* References */
+.refs{font-size:12.8px; color:var(--ink-soft); line-height:1.9}
+.refs ol{padding-left:22px; margin:0}
+.refs li{margin-bottom:6px}
+
+footer{text-align:center; padding:40px 20px 10px; color:var(--muted); font-size:12px; line-height:1.8}
+
+@media(max-width:980px){
+  .wrap{grid-template-columns:1fr; padding:0 16px}
+  nav.toc{position:static; height:auto; padding:20px 0 0}
+  nav.toc ul{display:flex; flex-wrap:wrap; border-left:none; gap:6px}
+  nav.toc a{border:1px solid var(--line); border-radius:16px; padding:6px 12px; margin:0; font-size:12px}
+  nav.toc .foot{display:none}
+  main{padding-top:20px}
+  .hero{padding:34px 26px}
+  .hero h1{font-size:25px}
+  section.module{padding:28px 22px}
+  .grid2,.pains,.mech{grid-template-columns:1fr}
+  .decl{padding:24px 20px}
+}
+@media print{
+  body{background:#fff; font-size:10.5pt}
+  .wrap{display:block; max-width:none; padding:0}
+  nav.toc{display:none}
+  main{padding:0}
+  .hero{background:#123a5c !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; border-radius:0; padding:26px}
+  section.module{break-inside:auto; box-shadow:none; border:1px solid #ddd; margin-top:14px; padding:20px}
+  .mod-head{break-inside:avoid; break-after:avoid}
+  figure,.callout,.mech,.pains,.box,.decl{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-page-node-id="IAB7lScGd2BigSGfZ0poh2">
+<div data-page-node-id="PYWzAEPv1m9AmYoT55iOF7" class="wrap">
+<nav data-page-node-id="9Ij0fiFEHuX1K5XldIwBVJ" class="toc">
+  <div data-page-node-id="t2g2MZfnVgtFA5dLxYkem5" class="brand">INT6140 · ePortfolio<b data-page-node-id="4OPRvDfjZfwjRU3wTpR34n">未来工作与人力趋势</b></div>
+  <ul data-page-node-id="cTG5wsuSAsHJqxpDFJRqIF">
+    <li data-page-node-id="UMQDqI5dLFbsdFmlD3efIH"><a data-page-node-id="KTiMxPA3H1wWhVWnb4xHpL" href="#hero">首页 · 核心论点</a></li>
+    <li data-page-node-id="SBRdmjwS7wdgGXeXnSOmIU"><a data-page-node-id="jAFJGivF50CduZGgdNKIOa" href="#m1">01 职业画像与工作哲学</a></li>
+    <li data-page-node-id="SPPeMFwzsp4j8xBTxhq5Z9"><a data-page-node-id="T5dlnywTL64YPPSDCxVljI" href="#m2">02 技术剖析与工作重塑</a></li>
+    <li data-page-node-id="E10yePbzHRyKY0P1bDCYek"><a data-page-node-id="bpEiwNa34PMR0GFBbRu5Xi" href="#m3">03 福祉创新设计</a></li>
+    <li data-page-node-id="GEOwSS482Ix2Bhimy6b4L1"><a data-page-node-id="0ZktrXjGljYHfzQDsPRr6Y" href="#m4">04 反思历程与行动路线</a></li>
+    <li data-page-node-id="oxMmmGmqbHIMHvap7hZT36"><a data-page-node-id="ELx4MUBDriFv1lPDdC3PAM" href="#decl">生成式 AI 使用声明</a></li>
+    <li data-page-node-id="VCx341emGCbAftlvq7KNcw"><a data-page-node-id="mJUH6RMfDvuN5BSViorq3W" href="#refs">参考与案例来源</a></li>
+  </ul>
+  <div data-page-node-id="4gDflFKlnFi7BWmDp6We3Z" class="foot">香港教育大学<br data-page-node-id="jcrzdQb47Khrk8oaSuAcmR">全球新兴技术研究所（GIET）<br data-page-node-id="38GvqEemMM4Vj7BBHG3nZr">个人数字化反思作品集</div>
+</nav>
+<main data-page-node-id="CaAte1rQFZZQHtEis9GndF">
+<div data-page-node-id="ajNMwBabFVwBQR5NWVBH24" class="hero" id="hero">
+  <div data-page-node-id="WS5Im5WwJpwzJcQS3q5QHH" class="kicker">Personal ePortfolio · Individual Assignment</div>
+  <div data-page-node-id="6JqpIZR7uh0OB12bFCloCP" class="author"><b data-page-node-id="JzkCrKcfIoC6gBzmcl9eOG">付佳琦</b><span data-page-node-id="8vDt7GBAZuJJeAHIDtQYNO">学号 11797658</span></div>
+  <h1 data-page-node-id="NrE30YVg0w4oFo7NvO5pBI">从算法执行到责任判断：<br data-page-node-id="r1wma6Tv9FHTnW5gP9rThY">智能体工作流对桥梁健康监测岗位的重塑<br data-page-node-id="lmjVD23MH9HupgHHcOzNbP">与「心理安全型人机协同」设计</h1>
+  <div data-page-node-id="hYB2pKUXkwynmoA0X3z1jX" class="thesis">智能体工作流嵌入桥梁健康监测后，真正被重塑的不是算法能否写代码，而是<strong data-page-node-id="8rPtbHJhSahZSwhVKLG2ca" style="color:#fff">初级工程岗位的评价标准</strong>——从能否完成建模、数据处理与报告初稿，转向能否判断 AI 告警可信、能否在规范与责任边界内做出复核决定。但企业培训、告警流程与责任文化仍停留在旧模式，造成<strong data-page-node-id="iPQop88gw5aqd3yLW9IsZN" style="color:#fff">黑箱焦虑、告警疲劳、技能贬值感与责任焦虑</strong>的四重错位。福祉方案应是「可解释告警＋责任分层＋无责复盘＋同辈异常案例共学」，而非泛泛的心理支持。</div>
+  <div data-page-node-id="oclfWkGRj2fZhhv3IjsQv1" class="meta"><span data-page-node-id="pcyPN0M4AVppTN9uGB0gQR">前沿科技：智能体工作流</span><span data-page-node-id="uhWI2IdXk27njnNw4xBX7G">行业：桥梁健康监测与工程咨询</span><span data-page-node-id="1vuyRIy64APg3VaHVLOxHU">理论锚点：社会技术系统 · 心理安全 · 变革管理</span></div>
+</div>
+
+<section data-page-node-id="HK0MkkOoSd5uGnRaFpbujW" class="module" id="m1">
+  <div data-page-node-id="TvNRLzL3DsopIF529X4hvc" class="mod-head"><div data-page-node-id="spJIuSL6IbpKi9C7V1Vo3u" class="mod-num">01</div><div data-page-node-id="a1ORtjturxWmHmEPLOHs4E"><h2 data-page-node-id="YQeVATk2Wz7FkdaUnBQtTd">个人职业画像与未来工作哲学<span data-page-node-id="CdoxHPOnsSanBSDK5T2i6B" class="en">Personal Profiling &amp; Future-Ready Philosophy</span></h2></div></div>
+  <p data-page-node-id="yVX2ewtV8AfQj2SaVgJ1kC" class="lead">我本科主修土木工程，曾在工程咨询公司实习，参与桥梁检测的数据整理与报告初稿。那段时间让我意识到：同一段裂缝宽度，在不同工程师手里会被归入不同等级——看似客观的监测报告背后充满人的判断。如今我的职业意向是成为兼具结构判断力与智能工作流设计能力的「智能基础设施工程师」。</p>
+  <p data-page-node-id="2oYboFeS1oQa8jgV53dLSu">我的工作哲学是：技术应服务于人的判断尊严，而非把人变成算法的附注。桥梁安全关乎公众生命，AI 可以快速告警，却无法承担签字责任；效率交给机器，责任留在人这一边。这不是反技术，而是<strong data-page-node-id="Mw41a7SNu10gHKwTZ4HfI1">负责任的技术采纳</strong>——我拒绝技术决定论，也拒绝技术恐惧症。</p>
+  
+</section>
+
+<section data-page-node-id="BNbCPMIVrX2FYTBwzGWss6" class="module" id="m2">
+  <div data-page-node-id="7cuYoFJ55KgCVT1acCdcDc" class="mod-head"><div data-page-node-id="lOluSoO0W9LmMABQa1IJcb" class="mod-num">02</div><div data-page-node-id="GTy9Gy8UybrNRSZTSjjwzA"><h2 data-page-node-id="QnFjNq2T4kWSfRhrwxzLHG">前沿科技深度剖析与工作重塑研究<span data-page-node-id="iUZsGHkGrsgb5samAWdmZh" class="en">Deep-Dive: Emerging Tech &amp; Future Work Transformation</span></h2></div></div>
+  <h3 data-page-node-id="eT8cD7XTU7MiV6cUEZ5TPw">2.1 技术是什么，如何落地</h3>
+  <p data-page-node-id="D8v2bWtDJbDliceJIwSEyS">我选定的技术是<strong data-page-node-id="1ErdIOr2tT8p5bsMILCZPB">智能体工作流（Agentic Workflow）</strong>：以大模型为调度核心，自主拆解任务、调用工具、检索规范、生成草稿并交由人复核。课程第 3 讲称其为「任务分解从人力转向 AI 代理」，后果是「角色重构、新型监管责任」。香港理工大学 Tarek Zayed 团队的「智慧桥梁检测系统」是最贴近的落地案例：整合无人机、探地雷达与红外热成像，GPR 模型以 98% 准确度定位钢筋，已在本港 11 座桥梁检测，时间缩短一半、准确度达八成，并建立五级缺陷评级。这正是由单点识别走向「采集—判读—检索—报告」智能体链条的起点。</p>
+  
+  <h3 data-page-node-id="Fx8gbnYNt6ACY4KQOAhjmw">2.2 重塑工作流程</h3>
+  <div data-page-node-id="DJcXt52VU0DekWF3yLj0oT" class="grid2"><div data-page-node-id="aB1gSB3TMSu35WQ2mNopDa" class="box old"><h4 data-page-node-id="GxfWkV76pBpv7lF3rarPBB">旧流程 · 人工执行链</h4><p data-page-node-id="5QSktMxOR6cJlUFEKbp5M9">目视巡查 → 手工记录判读 → 人工检索规范 → 手写报告 → 逐页复核。课程称之为「手工事务堆叠」与「信息孤岛」，30% 精力耗于重复录入。</p></div><div data-page-node-id="Wk0cQRvtnntf5sXkFBQwFF" class="box new"><h4 data-page-node-id="B5yG7BHXc2vEeDbfTdUr1d">新流程 · 智能体协同链</h4><p data-page-node-id="RaijmlaqZZZtaL2uOakBWM">多源采集 → 智能体并行识别与检索 → 可解释告警与报告草稿 → 工程师「判断性复核」签发。人从前端生产者变为末端判断者。</p></div></div>
+  <figure data-page-node-id="CFyKjtErorLmdVKJBNLeNC"><svg data-page-node-id="vNWOe9kY6TBT3yhfZmx489" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工作流重构图">
+      <rect data-page-node-id="NHB2EOk2bC3UoOnFL0FI7P" width="900" height="300" fill="#fff"></rect>
+      <text data-page-node-id="YeATQnbRpB4Ccw0C9HDthO" x="24" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#b04a3f">BEFORE · 人工执行链</text>
+      <text data-page-node-id="554qsmmPFNnCHFSR5sckKl" x="24" y="176" font-family="sans-serif" font-size="16" font-weight="700" fill="#16867c">AFTER · 智能体协同链</text>
+      <g data-page-node-id="749zYmQGF04EJ44khQ1YLx" font-family="sans-serif" font-size="11.5" fill="#16263a">
+        <!-- before row -->
+        <g data-page-node-id="oyHbevEWCPOTlxDL3Yv7L1">
+          <rect data-page-node-id="UzEifYNb7uDXt3HHwvTa0A" x="24" y="52" width="126" height="56" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect>
+          <text data-page-node-id="exZfBGYjhYhAHopX43DzOM" x="87" y="76" text-anchor="middle">现场目视巡查</text><text data-page-node-id="2FHKq1o2ePgBZg9VpLC0Jr" x="87" y="94" text-anchor="middle" font-size="10" fill="#8a5a52">人工 · 封路</text>
+          <rect data-page-node-id="VSFxa9vaQfzYcpzi4WSpDm" x="176" y="52" width="126" height="56" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect>
+          <text data-page-node-id="3v8jdCHzjwv7KWsfTMpqge" x="239" y="76" text-anchor="middle">手工记录与判读</text><text data-page-node-id="7AuEhzu158cZjMEli0uAh8" x="239" y="94" text-anchor="middle" font-size="10" fill="#8a5a52">主观 · 易漏</text>
+          <rect data-page-node-id="HjO8L8jCOxqKtoPDHWuPME" x="328" y="52" width="126" height="56" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect>
+          <text data-page-node-id="TCetFsckqEZ25QFbQOKMAE" x="391" y="76" text-anchor="middle">人工检索规范</text><text data-page-node-id="BctiaTv1H08JcgxV7Bcx0v" x="391" y="94" text-anchor="middle" font-size="10" fill="#8a5a52">慢 · 碎片化</text>
+          <rect data-page-node-id="rHnbDqFLmd2W2BL9uEIGWk" x="480" y="52" width="126" height="56" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect>
+          <text data-page-node-id="FBEmrVImd3u4zgkufwodUk" x="543" y="76" text-anchor="middle">撰写报告初稿</text><text data-page-node-id="eVmZbM7GxFdMv2LDqvyOZW" x="543" y="94" text-anchor="middle" font-size="10" fill="#8a5a52">初级岗位核心任务</text>
+          <rect data-page-node-id="uYShm0YbMRRNukFflZ7x4r" x="632" y="52" width="126" height="56" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect>
+          <text data-page-node-id="sqEM9EVGyX43FHBNvVRlED" x="695" y="76" text-anchor="middle">工程师复核签发</text><text data-page-node-id="9ZiozbcWtFlNHWX1vfkJwN" x="695" y="94" text-anchor="middle" font-size="10" fill="#8a5a52">逐页核对</text>
+          <g data-page-node-id="b38eG1UgguGX9YvWu86sw6" stroke="#c99890" stroke-width="1.5"><path data-page-node-id="Y2Yx85I6Y4eaGUdmuOp4bb" d="M150 80 h22 M302 80 h22 M454 80 h22 M606 80 h22" marker-end="url(#ar)"></path></g>
+          <text data-page-node-id="ubfZMXufQHcFF9YYXnh1xb" x="790" y="82" font-size="11" fill="#b04a3f">效率瓶颈</text>
+        </g>
+        <!-- connector -->
+        <path data-page-node-id="MMD3TjJLN87moXaSodazh1" d="M455 124 V146" stroke="#7d8a99" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar2)"></path>
+        <text data-page-node-id="iSM91k7LqRmIp8Foaapchj" x="466" y="139" font-size="10.5" fill="#7d8a99">智能体介入</text>
+        <!-- after row -->
+        <g data-page-node-id="tsOrDsupluc0hMLLcxNbRp">
+          <rect data-page-node-id="Aq7xIqiR67LzNzXLXBFz9h" x="24" y="194" width="126" height="56" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect>
+          <text data-page-node-id="vMivR9uiU8tjLF4CkP4CFE" x="87" y="218" text-anchor="middle">多源自动采集</text><text data-page-node-id="E7odItgIzB4r7lwKhNTTQC" x="87" y="236" text-anchor="middle" font-size="10" fill="#3a7a72">UAV · GPR · IRT</text>
+          <rect data-page-node-id="zhXzQqYVICCvQvWxUtHAXz" x="176" y="194" width="126" height="56" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect>
+          <text data-page-node-id="SocSBmXghckfrJ2yNomZ1n" x="239" y="218" text-anchor="middle">智能体并行处理</text><text data-page-node-id="fVHGQ8Fp809ERhalEQ82YO" x="239" y="236" text-anchor="middle" font-size="10" fill="#3a7a72">识别 · 检测 · 检索</text>
+          <rect data-page-node-id="2kZZexFCluoaD2kGZqCvII" x="328" y="194" width="126" height="56" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect>
+          <text data-page-node-id="l4zotoxxziGfIk5JSXerLQ" x="391" y="218" text-anchor="middle">可解释告警卡</text><text data-page-node-id="YhukB8m1GxlBoXdCQSCCzJ" x="391" y="236" text-anchor="middle" font-size="10" fill="#3a7a72">证据链 · 置信度</text>
+          <rect data-page-node-id="nZdHDzVik7xgWFyAiqKpDr" x="480" y="194" width="126" height="56" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect>
+          <text data-page-node-id="klOhg5zhPMPgXrAx0QJOhM" x="543" y="218" text-anchor="middle">报告草稿生成</text><text data-page-node-id="V97TGOHG9n9LeSJgRdG2zl" x="543" y="236" text-anchor="middle" font-size="10" fill="#3a7a72">规范条文自动引用</text>
+          <rect data-page-node-id="hCWU1TUXtH1DHVDvR2FUIw" x="632" y="194" width="126" height="56" rx="8" fill="#123a5c" stroke="#123a5c"></rect>
+          <text data-page-node-id="h1iZC1oy6gBZoFt099eyES" x="695" y="218" text-anchor="middle" fill="#fff">判断性复核 · 签发</text><text data-page-node-id="oQPjhGaR0qoc0q3JdbSHTB" x="695" y="236" text-anchor="middle" font-size="10" fill="#cfe3ee">人的新位置</text>
+          <g data-page-node-id="M6XbGsPpLl7oX7EYhYIxHE" stroke="#6fb8ae" stroke-width="1.5"><path data-page-node-id="qfbs1D5bJN1JhNeFSV7DDG" d="M150 222 h22 M302 222 h22 M454 222 h22 M606 222 h22" marker-end="url(#ar3)"></path></g>
+          <text data-page-node-id="e84gHK4sdCB0TBEweH2B7F" x="778" y="220" font-size="11" fill="#16867c">价值跃迁</text>
+          <text data-page-node-id="3O2ITliAZGGlRaj1Yath6m" x="778" y="238" font-size="10" fill="#7d8a99">执行 → 判断</text>
+        </g>
+      </g>
+      <defs data-page-node-id="tV6Ap7MwXDsbUZdzQyYZEL">
+        <marker data-page-node-id="FefCR9PZmpzamhYddscTAG" id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path data-page-node-id="cPDYwM2VuJTHI0AjyozMSf" d="M0 0 L7 3.5 L0 7 z" fill="#c99890"></path></marker>
+        <marker data-page-node-id="Nx1HBlVactC0uIvekOgihL" id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path data-page-node-id="B1DgHjywJ1kY3THtQ7LrK8" d="M0 0 L7 3.5 L0 7 z" fill="#7d8a99"></path></marker>
+        <marker data-page-node-id="cMw4w4d1EcCY1Zxr2OZYzX" id="ar3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path data-page-node-id="uqAe1DrsfJoLsZQ2jYe6Xd" d="M0 0 L7 3.5 L0 7 z" fill="#6fb8ae"></path></marker>
+      </defs>
+      <text data-page-node-id="YB7ylkRw1VidMHAm03WuEo" x="24" y="282" font-family="sans-serif" font-size="11" fill="#7d8a99">关键变化：初级工程师从「流程前端的生产者」变为「流程末端的判断者」——评价标准从产出速度转向判断质量。</text>
+    </svg><figcaption class="figcap"><b>图 1｜工作流重构图。</b>虚线标示智能体介入位置，深色节点标示人不可替代的「判断性复核」。支撑 2.2 节「执行者→判断者」的论证。</figcaption></figure>
+  <h3 data-page-node-id="YxLCqANp6BA3rDVwH7A144">2.3 重塑雇佣形态</h3>
+  <p data-page-node-id="9ic0LJF5W6Ed9eAsC7op6J">缩减的是初级数据整理员、现场记录员与报告初稿撰写岗——正是我实习时的工作；新增 AI 监测审核工程师、告警可信度评估师与人机协同流程设计师。雇佣形态从全职驻场转向「核心全职＋远程专家复核池」。</p>
+  <h3 data-page-node-id="rwDrXOwlSx97viMWGWgUXQ">2.4 重塑技能图谱</h3>
+  <p data-page-node-id="Msl9cMpQPHl7S6hcfAaJNJ">贬值的是手工绘图、目测判读与规范手工检索；增值硬技能为多模态判读、AI 输出验证、概率化风险推理与 BIM／数字孪生；软技能是责任边界判断与不确定性沟通（图 2）。「软技能不再是锦上添花，而是生存之本」，最具竞争力的是「复合技能者」。</p>
+  <figure data-page-node-id="e3zFdE8QOR6bF1pYKacdNy"><svg data-page-node-id="1MU6icPBjUSU1VkX3Z2ZR9" viewBox="0 0 420 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技能雷达图">
+      <rect data-page-node-id="3VOpPIee60qL4oVjpc6JZt" width="420" height="390" fill="#fff"></rect>
+      <g data-page-node-id="zToUiFzN4kbIIxEy7DDnwX" stroke="#e8ece9" fill="none">
+        <polygon data-page-node-id="6HGarhmkENeDBsiN6J6nUg" points="210.0,159.0 228.4,166.6 236.0,185.0 228.4,203.4 210.0,211.0 191.6,203.4 184.0,185.0 191.6,166.6"></polygon>
+        <polygon data-page-node-id="7F5pDMamAOGlj7XpKyEiKo" points="210.0,133.0 246.8,148.2 262.0,185.0 246.8,221.8 210.0,237.0 173.2,221.8 158.0,185.0 173.2,148.2"></polygon>
+        <polygon data-page-node-id="rIKDhPvX7eLlyw3ijkn2JA" points="210.0,107.0 265.2,129.8 288.0,185.0 265.2,240.2 210.0,263.0 154.8,240.2 132.0,185.0 154.8,129.8"></polygon>
+        <polygon data-page-node-id="WNGVDz5aqicvQ1ZUdbWYOO" points="210.0,81.0 283.5,111.5 314.0,185.0 283.5,258.5 210.0,289.0 136.5,258.5 106.0,185.0 136.5,111.5"></polygon>
+        <polygon data-page-node-id="MdwBbRxo3UZZt034iMUcKV" points="210.0,55.0 301.9,93.1 340.0,185.0 301.9,276.9 210.0,315.0 118.1,276.9 80.0,185.0 118.1,93.1"></polygon>
+        <line data-page-node-id="XHuNTBYesNQYQWPu9R24sH" x1="210" y1="185" x2="210" y2="55" stroke="#dfe5e1"></line>
+        <line data-page-node-id="KSFxR7boBBBRK0v2hcYens" x1="210" y1="185" x2="347" y2="185" stroke="#dfe5e1"></line>
+        <line data-page-node-id="SH3NmFPAyeNVMmf9VNVnVn" x1="210" y1="185" x2="210" y2="315" stroke="#dfe5e1"></line>
+        <line data-page-node-id="4mNV7ztXa02KYlea1fMcq2" x1="210" y1="185" x2="73" y2="185" stroke="#dfe5e1"></line>
+        <line data-page-node-id="wW8sskrJ6YNWkBPGZyInbr" x1="210" y1="185" x2="306.9" y2="88.1" stroke="#dfe5e1"></line>
+        <line data-page-node-id="qJfrVa0J03JnNKj0bnHV3x" x1="210" y1="185" x2="306.9" y2="281.9" stroke="#dfe5e1"></line>
+        <line data-page-node-id="gp3hqBkIXEFCvntsBrDnZH" x1="210" y1="185" x2="113.1" y2="281.9" stroke="#dfe5e1"></line>
+        <line data-page-node-id="s3TLQZL0IXDGBUwWrmzWch" x1="210" y1="185" x2="113.1" y2="88.1" stroke="#dfe5e1"></line>
+      </g>
+      <polygon data-page-node-id="H682xApFdikYaHGdXevADW" points="210,55 292.7,102.3 314,185 237.6,212.6 210,211 182.4,212.6 132,185 164,139" fill="rgba(154,167,179,.22)" stroke="#9aa7b3" stroke-width="2"></polygon>
+      <polygon data-page-node-id="vmom6zzl0ro3wPeGfoPoL4" points="210,146 237.6,157.4 262,185 292.7,267.7 210,315 127.3,267.7 80,185 127.3,102.3" fill="rgba(22,134,124,.20)" stroke="#16867c" stroke-width="2.5"></polygon>
+      <g data-page-node-id="VGokbuADinNp5Qpx06uMll" font-family="sans-serif" font-size="11" fill="#4a5b70" text-anchor="middle">
+        <text data-page-node-id="1mHROIXyYCvfrRVxqmN00X" x="210" y="32">手工数据判读</text>
+        <text data-page-node-id="5wdEtgjC5LbhhV5CV8YZAS" x="318" y="76">规范手工检索</text>
+        <text data-page-node-id="agFtSnTOzGDohJb6Xq8IIH" x="360" y="188">报告初稿撰写</text>
+        <text data-page-node-id="sAO6CawIDLhwxeJApGepoX" x="318" y="298">多模态AI判读</text>
+        <text data-page-node-id="a8Sv68naNi5zMnISOjDHZ0" x="210" y="340">AI输出验证</text>
+        <text data-page-node-id="0oWbjN7Regs45HtAVUGvD8" x="100" y="298">概率风险推理</text>
+        <text data-page-node-id="RnCt6dmYAgAIyJH6eG37y9" x="54" y="188">责任边界判断</text>
+        <text data-page-node-id="w67C5fdrYwdrDnJUEaBRiD" x="100" y="76">协作与共情</text>
+      </g>
+      <g data-page-node-id="vmAeCeeNcDE33emcl3xllU" font-family="sans-serif" font-size="11">
+        <rect data-page-node-id="3JrelbVTzWxTD42GerU5h0" x="20" y="356" width="12" height="12" fill="rgba(154,167,179,.35)" stroke="#9aa7b3"></rect><text data-page-node-id="VDxuBIJL8CtPVBjFYBHbnm" x="38" y="366" fill="#4a5b70">过去岗位权重</text>
+        <rect data-page-node-id="ykUMZLdDyML52T8r3QZplq" x="152" y="356" width="12" height="12" fill="rgba(22,134,124,.30)" stroke="#16867c"></rect><text data-page-node-id="tQiFzI5A8pjxQKqL1H8Ita" x="170" y="366" fill="#4a5b70">未来岗位权重</text>
+      </g>
+    </svg><figcaption class="figcap"><b>图 2｜技能雷达图。</b>灰色为旧岗位权重，绿色为智能体重塑后的权重。「责任边界判断」与「AI 输出验证」增幅最大，是 4.2 节个人路线图的能力建设方向。</figcaption></figure>
+  <h3 data-page-node-id="PFnbJV4nawL0kPNbuX20VA">2.5 全球化与人口结构：被放大的重塑</h3>
+  <p data-page-node-id="98jqQqgJv4n3BkvUZKUkuD">香港大量桥梁建于上世纪六七十年代，已进入老化期；凯谛思 2025 报告显示建造业 60 岁以上工人占 18.2%、30 岁以下仅 9.0%，建造业议会预测 2027 年缺口约 4 万人。VTC《人力更新报告 2025》更指出创科专家在工程行业缺乏专业认可、归属感被削弱。</p>
+  <p data-page-node-id="1O47x1xSKpAbdWAo5mHpmn">全球化放大变化：课程第 1 讲引用 WEF 数据，逾三分之一企业因地缘政治调整商业模式，再外包与离岸常见；第 6 讲的微任务众包表明复核工作可被全球拆解。<strong data-page-node-id="1vYJarJf7gJEipEUFMSDaK">老龄化推高需求、劳动人口压缩供给、全球化提供替代劳动力池</strong>——三重力量使智能体成为生存性适应。代价是学徒阶梯被抽空：若初级工程师只做 AI 也能做的事，如何获得判断力？这正是第三部分方案的核心问题。</p>
+</section>
+
+<section data-page-node-id="o39wgGBhBHGPB9wZL88sUR" class="module" id="m3">
+  <div data-page-node-id="hwWqLoZWTwY0cuo6Zgumru" class="mod-head"><div data-page-node-id="mchFKldejOfr2pAzTnwWaA" class="mod-num">03</div><div data-page-node-id="0GItYLVvo8h6DoZMydGrSv"><h2 data-page-node-id="55Jej6jPPbVGvoFGMFJcQh">未来工作场所环境与员工福祉创新设计<span data-page-node-id="jIGs2eHIGhYqPc44AnF0CU" class="en">Workplace Environment &amp; Workforce Well-being Design</span></h2></div></div>
+  <p data-page-node-id="iGCsHtJY94dF6W0CjEKKuF" class="lead">技术落地的代价首先落在人身上。我总结出四重由智能体工作流结构缺陷造成的错位：</p>
+  <div data-page-node-id="XYfVWnAmhtAK25eedXETWr" class="pains">
+    <div data-page-node-id="TEwCYVCCm0g8wbirCVwHSC" class="pain"><div data-page-node-id="AtEpMRVIjWJTCZjqpclmfA" class="t"><span data-page-node-id="ynPwsjQzh3ZfYABMFc1cPD" class="n">1</span> 黑箱焦虑</div><p data-page-node-id="rr6Srq0tN83RVHQc6cyABb">告警只给结论不给证据链，工程师无法解释却必须签字。心理安全是职场健康的关键基础。</p></div>
+    <div data-page-node-id="NB9cCPNZCbKXQCBxGgYv7L" class="pain"><div data-page-node-id="EwNIAwNQmw5t7MhuOwyOcx" class="t"><span data-page-node-id="obPPwjcUQSf7UK30O0oxCo" class="n">2</span> 告警疲劳</div><p data-page-node-id="tKm8TIanCCCP6iCQ1ePoDC">误报淹没真告警。NTSB 对 2021 年圣佩德罗湾漏油事故的调查指出，频繁虚假告警导致延迟响应，泄漏 588 桶原油、损失约 1.6 亿美元。</p></div>
+    <div data-page-node-id="gmoJIaEYTbDcqTnynCnkP0" class="pain"><div data-page-node-id="AgvMdUdFGrEoc2QkJl8U4G" class="t"><span data-page-node-id="P11hSmuytdk2eudazpIymc" class="n">3</span> 技能贬值感</div><p data-page-node-id="RXSpllDnnvnB6nnC18wiir">初级岗位核心任务被接管，学徒阶梯被抽空；VTC 所述创科专家「缺乏专业认可、归属感削弱」在此重现。</p></div>
+    <div data-page-node-id="ojHuunEcaQ85yrrBuWGhZQ" class="pain"><div data-page-node-id="UepGJrrrNk5BDYf4z6NvN3" class="t"><span data-page-node-id="0BuDIdiQHd55QuUQHmDhqq" class="n">4</span> 责任焦虑</div><p data-page-node-id="pTFDTVVXwD1eBJaNPxqXDM">AI 建议、人签字造成责任不对称：不采纳却需举证。课程第 8 讲指出阻力来自失去掌控感、能力不足与身份威胁。</p></div>
+  </div>
+  <h3 data-page-node-id="83G16FVB8rH2wp9p13i4OF">3.1 设计思维方案：「心理安全型人机协同」机制</h3>
+  <p data-page-node-id="0wuZOuG8JQ6cRO1SGXVcCp">我按设计思维五步推进：<b data-page-node-id="RD4hXeBjY1SXjY79aj1Fiv">共情</b>（访谈 5 位初级工程师）→ <b data-page-node-id="5CBChkIYBPrrV0eW0RNncF">定义</b>（把错位视为设计问题而非个人问题）→ <b data-page-node-id="WxFpoth4bvgCZ1jUCmFKB6">构思</b>（跨专业工作坊）→ <b data-page-node-id="EqenRxRLiRisuRKqUqUGm5">原型</b>（告警卡＋责任矩阵）→ <b data-page-node-id="rSzUNETCB6bWImazKquiFa">测试</b>（三个月试点，指标为复核时长、误采纳率、心理安全感得分）。</p>
+  <div data-page-node-id="lmenve0ZDYHAqNQdrCuGJS" class="mech">
+    <div data-page-node-id="EgWY9DZBuiGPTE53uyCDDq" class="m"><span data-page-node-id="hXP3AiznHjVvjvyQSBTfN5" class="idx">1</span><h4 data-page-node-id="BITpn3IGDlHqnzgLgBbQAg">可解释告警卡</h4><p data-page-node-id="Q2spFsHrVRpuDZKziH2ZQV">每条告警附证据链：传感器数据切片、置信度、相似历史案例、关联规范条文，以及「模型为何可能出错」的反事实提示，三色标记——对冲黑箱焦虑与告警疲劳。</p></div>
+    <div data-page-node-id="UEnjIAySvLV0N8sQ8Pa49R" class="m"><span data-page-node-id="KGAELNae6OcnMQr5yCgMfN" class="idx">2</span><h4 data-page-node-id="Mj6uYDvTxKWN6EAHy0oQhJ">责任分层协议</h4><p data-page-node-id="2bTQSqf5d6OVUKe9BAxWqa">RACI 式矩阵：AI＝建议生成者（无签字权）；初级工程师＝第一复核人，决定是否现场核查；资深工程师＝签发人，对规范符合性负责。关键规则：不采纳 AI 建议无需举证。</p></div>
+    <div data-page-node-id="Lz0zX4zcmNHEGywIqR1Drj" class="m"><span data-page-node-id="2OE09jBl642mCCgDlDEShK" class="idx">3</span><h4 data-page-node-id="LUaJCzX7vLW6OeHTjyHSqB">无责复盘</h4><p data-page-node-id="9VVspTcW55fnqENBnYb7FK">借鉴航空 ASAP 与医疗 just culture：涉及 AI 漏报／误报的复盘聚焦系统而非个人，季度复盘会产出更新阈值与案例库，呼应 Google「不因失败受罚→心理安全」。</p></div>
+    <div data-page-node-id="BPtsD4bz7QB6XF73yObn60" class="m"><span data-page-node-id="EMBJqCwHBXXIPe2xErFVnK" class="idx">4</span><h4 data-page-node-id="KVrXx0R99AiVyImJwW9G7y">同辈异常案例共学</h4><p data-page-node-id="DuGDRI2WwwOlA3yCoXbpG2">每月案例圈，初级工程师轮流主讲 AI 误判案例，把隐性判断力外化为组织知识，重建学徒阶梯，回应「连接与社区」和「成长机会」。</p></div>
+  </div>
+  <figure data-page-node-id="TyCaXiN1evcVFTpANqKQ4K"><svg data-page-node-id="iQtcrBL9xV1LfkrfBNjlSR" viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四重错位与四项机制映射图">
+<rect data-page-node-id="DRKQJzT7aLjh4p4XdEn1Bu" width="900" height="250" fill="#fff"></rect>
+<text data-page-node-id="NdFORUuULG9LrEQ58Po2Ub" x="20" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#b04a3f">四重错位（技术造成）</text>
+<text data-page-node-id="KGa4x62hkwBerlFlbkTiWZ" x="560" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#16867c">四项机制（设计回应）</text>
+<g data-page-node-id="9l2mfiePKkzXuhVeHV8QC1" font-family="sans-serif" font-size="12.5" fill="#16263a">
+<rect data-page-node-id="NId9M0MkarOuoETj0kDFF4" x="20" y="44" width="270" height="40" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect><text data-page-node-id="9bcHxAM8GjawCrNEh6EdGx" x="32" y="69">黑箱焦虑：告警无证据链</text>
+<rect data-page-node-id="ZFvDi8NJX7i2mQNDXDzBaN" x="20" y="94" width="270" height="40" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect><text data-page-node-id="h7D6YrZj76HfL7JaVMwE1c" x="32" y="119">告警疲劳：误报淹没真信号</text>
+<rect data-page-node-id="jaMHZMwHbWdYGNnt7uRRJy" x="20" y="144" width="270" height="40" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect><text data-page-node-id="Mkr3SDF5nJugttvvhsB0rB" x="32" y="169">技能贬值：学徒阶梯被抽空</text>
+<rect data-page-node-id="rRGK0mMCrDHd72pR3DpgQr" x="20" y="194" width="270" height="40" rx="8" fill="#fbeceb" stroke="#e8c4c0"></rect><text data-page-node-id="fRizQI3ubdsZEwdbbeHAcb" x="32" y="219">责任焦虑：采纳易、不采纳难</text>
+<rect data-page-node-id="d1aUv9kadSR8irOHQXoa20" x="560" y="44" width="320" height="40" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect><text data-page-node-id="KFC4BeAgYK8nYd89OGmeWy" x="572" y="69">① 可解释告警卡：证据链＋置信度</text>
+<rect data-page-node-id="6JTTBAGYF1gAUZppar0zxk" x="560" y="94" width="320" height="40" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect><text data-page-node-id="t0e5NKmn9jsGWaFOth7sef" x="572" y="119">② 责任分层：不采纳无需举证</text>
+<rect data-page-node-id="0pPOrmXud9YJjQN9hkH6VM" x="560" y="144" width="320" height="40" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect><text data-page-node-id="xR09smd9sr2rt3NFnCxPF0" x="572" y="169">③ 无责复盘：聚焦系统不追个人</text>
+<rect data-page-node-id="cUibGgRsKqoDEu7iPkGKfZ" x="560" y="194" width="320" height="40" rx="8" fill="#e6f4f1" stroke="#b9ded8"></rect><text data-page-node-id="KDhhgQTptRUqvezT3r7gE5" x="572" y="219">④ 同辈案例共学：重建判断力</text>
+<g data-page-node-id="VjhaEbUZsAqEwHvoIcCPPy" stroke="#16867c" stroke-width="1.6" marker-end="url(#ar4)">
+<path data-page-node-id="sdMNQ1RIgI2lr422Y5C4om" d="M290 64 H556"></path><path data-page-node-id="VNfWqJYBbcZh2coFZGTdUA" d="M290 114 H556"></path><path data-page-node-id="rEPc9rvocrZHXAvTbqVaff" d="M290 164 H556"></path><path data-page-node-id="oLBk2Nx9QsdwJLFDbBvkKq" d="M290 214 H556"></path>
+</g>
+</g>
+<defs data-page-node-id="ju6ANm6LmHYFPGrGZIjLFE"><marker data-page-node-id="SrMRQgaZg4nGaJuLKxtH0l" id="ar4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path data-page-node-id="xBfQmOLD5rxPINsrbszzFm" d="M0 0 L7 3.5 L0 7 z" fill="#16867c"></path></marker></defs>
+</svg><figcaption data-page-node-id="UClBEvYzpEnIhCX827EyJM" class="figcap"><b data-page-node-id="7jvfXofhC9ibM8MJpFGtbE">图 3｜痛点—机制映射图。</b>四项机制逐一对应四重错位，显示方案并非泛泛的心理支持，而是嵌入流程的制度设计。</figcaption></figure>
+  
+  
+</section>
+
+<section data-page-node-id="up7V7K5ksXvFQedWDJuVju" class="module" id="m4">
+  <div class="mod-head"><div class="mod-num">04</div><div><h2>学期学习反思历程与未来行动路线图<span class="en">Reflective Learning Journey &amp; Strategic Career Roadmap</span></h2></div><div class="pct">评分权重 25%</div></div>
+  <h3 data-page-node-id="0t51YEEpr1Jgq1FeiltLmI">4.1 认知迭代：从「替代焦虑」到「责任判断」</h3>
+  <p data-page-node-id="CoK9XE45d3mwsKeT8RyzkE">学期开始的时候，我对 AI 的态度挺矛盾的。一方面觉得它确实厉害，能写代码能画图；另一方面又有点抗拒，总觉得机器什么都能做的话，那我们学这些东西还有什么用。这种想法其实挺粗糙的，说白了就是没想清楚自己到底在怕什么。</p>
+  <div data-page-node-id="lGTh97YgHldXen83F9QG8o" class="refl">
+    <div data-page-node-id="s1lPoD16qPcCxBkoIH871G" class="step"><h4 data-page-node-id="rwauV951ABzMekgKI3aJhO">第 2–3 讲 · 技术不决定结果</h4><p data-page-node-id="WkjHkRjYZ3Uvso4aXFexgs">前几讲提到社会技术系统，讲的是技术改了但人和组织不跟着变，效果反而更差。这个说法让我有点被戳到。我以前总觉得技术问题就是技术问题，买个新软件、学个新工具就能解决，现在才意识到工具放进去没人管、流程没理顺，反而添乱。这个道理其实不新鲜，但我以前没往深处想。</p></div>
+    <div data-page-node-id="4rJaCDFOFi3PRzuSeofhAq" class="step hit"><h4 data-page-node-id="LKKBAOF5CZ8SVK9F4tcj72">第 4 讲 · 真正的风险是技能贬值</h4><p data-page-node-id="kJjDXLhYTbCfYzPGBTrv7L">第 4 讲讲技能的时候，老师说软技能不是锦上添花。我当时的反应是有点不服气——专业课学了这么久，怎么突然说不算数了？后来慢慢明白，不是不算数，是不够用。会建模会画图只是基础，真正难的是判断什么时候该信机器、什么时候该推翻它。这个转变花了我挺长时间，到现在也不能说完全想通了。</p></div>
+    <div data-page-node-id="q17MqknE2r4euup8C7dEBw" class="step"><h4 data-page-node-id="zNhLWYMo45cV7DDgjl7lHq">第 6–7 讲 · 灵活性的阴暗面</h4><p data-page-node-id="upH5GnnbOfkA3DXBJzhADg">第 6 到第 7 讲讲灵活就业和心理健康，这部分我起初觉得跟专业关系不大。但看到那些数据之后，我开始想：以后真进到这个行业，工作节奏会是什么样？会不会变成随时待命、被算法催着走的状态？我不确定答案，但至少现在知道该把这类问题放进考虑范围了。</p></div>
+    <div data-page-node-id="wbED4NcYXj8y4jjhgFtyD1" class="step hit"><h4 data-page-node-id="R2KP8GPS97CEhRDR8EOVDt">第 8 讲 · 为什么组织会抗拒</h4><p data-page-node-id="R0BTUAC9NqnG3cRDubX9Fj">最后一讲的变革公式让我理解了一件事：别人抗拒 AI，可能不是因为不懂，而是因为怕——怕失控、怕自己变得不重要、怕要重新学一遍。我自己也有这种怕。承认这点有点难堪，但比起装作很开通，我觉得诚实一点更有用。</p></div>
+  </div>
+  <p data-page-node-id="LtsIrycBtDaFMyqXve7B2C"><strong data-page-node-id="sgRwekgMzFYmuPyPy5lZVf">批判性自我反思：​说实话这部分我自己也没完全想通。AI 的告警到底能信到什么程度，我给不出一个明确的标准，很多时候还是得靠感觉判断。责任分层那张表我画得挺整齐，但真出了事谁签字、谁负责，跟纸上写的是不是一回事，我心里其实没底。</strong></p>
+  <h3 data-page-node-id="7TSXuIgLEwj027PXpjAEXf">4.2 个人未来 1–2 年职业适应性战略路线图</h3>
+  
+  <div data-page-node-id="Z1SuQCVsJLiWqITgG29qR9" class="road">
+    <div data-page-node-id="bFdQC7N6BK6vhXhjyIsNvs" class="phase"><div data-page-node-id="RzKHeAlPibgqSG72stwPeX" class="when">阶段一 · 0–6 个月｜筑基</div><h4 data-page-node-id="eVtd7LUT5NYZVSrMj7VZYO">先把「验证力」练出来</h4><p data-page-node-id="hvuJ3ovLkAEYgOm9drJcJA">我的想法是找机会多接触实际的监测数据，看看 AI 给出的判断到底靠不靠谱，试着自己核对一下。不用一开始就想得多复杂，先从看懂、会质疑开始。检验点也简单：看到一条告警，我能说出为什么信或者为什么不信，而不是照单全收。</p></div>
+    <div data-page-node-id="LK1BQZBK0ahyAQfh9AtTn6" class="phase"><div data-page-node-id="EGDoe53DV7bHhXlPTdoXuT" class="when">阶段二 · 6–12 个月｜实践</div><h4 data-page-node-id="YO0hSeddluJUJSQJ4I3oGj">把方案放到真实流程里试</h4><p data-page-node-id="mAUk3oawNG6iO7RyU8ryEW">如果有机会进到真实项目，想把前面设计的那几个机制试一试，哪怕只是缩小版。比如在报告里加一栏证据说明，或者复盘时不追个人责任。试完要记录效果，如果没有改进，就得改方案而不是怪人。这一步最难的可能不是方案本身，而是怎么开口说「这条我不采纳」。</p></div>
+    <div data-page-node-id="E39B2AGqvddZDyx7V6nlsQ" class="phase"><div data-page-node-id="7qqzVrrwSMZwt2z09m0GNt" class="when">阶段三 · 12–24 个月｜整合</div><h4 data-page-node-id="DH8oB9kCDnaoTDhzTdEHQl">把「责任判断」变成自己的标签</h4><p data-page-node-id="SVUEm9F9xFXPKYBcobJ1UZ">希望到那个时候，我能真正参与一些跨专业项目，跟不同背景的人一起做决定。简历上我不想写「会用 AI 工具」，这种东西现在谁都能写。我想写的是「能判断 AI 给出的结论靠不靠谱，并且敢负责」。这个目标不一定能完全达到，但至少值得朝这个方向走。</p></div>
+  </div>
+  <div data-page-node-id="TeklkbLyMeEkqaB7uIKvZh" class="callout amber"><span data-page-node-id="qZqSvEvXQKTOLs3JsBJi1L" class="lbl">价值观收束</span>我不想变成被算法替代的人，也不想变成只管操控算法的人。在技术和责任之间，我想做一个能守住判断的人。</div>
+</section>
+
+<section data-page-node-id="s4gaMOkbI9rcB0WV84UWP5" class="decl" id="decl">
+  <h2 data-page-node-id="GNnYGBtIQmO4uskVJqS07k">生成式 AI 使用声明</h2>
+  <p data-page-node-id="8PowPjlfEEg7dFNd0V0aqw"></p>
+  <p data-page-node-id="EXXi1240ZTrLk3UFe4TDjZ">AI 的辅助集中在三处：检索香港桥梁检测、建造业人力与告警疲劳的公开报道；协助生成三张图表的 SVG 初稿与坐标计算；以及文字润色和网页排版。所有引用的数据与事实，我都核对过原始来源；AI 生成的初稿，我也逐条审阅后才采用。</p>
+  
+</section>
+
+<section data-page-node-id="sz4hGdOAff0zWgafcH3KHk" class="module refs" id="refs" style="padding:28px 40px">
+  <h2 data-page-node-id="s2PA8HzO0i9eMiofiG3zWu" style="font-size:18px;color:var(--navy);margin:0 0 14px">参考与案例来源</h2>
+  <ol data-page-node-id="Yq8BB9DZ2avQAF9tvo1Hyp">
+    <li data-page-node-id="GgZVk7gDHgcjaZ9IUp0SA3">PolyU（2025）。理大开发「智慧桥梁检测系统」：检测时间减半、准确度达八成。香港理工大学知识转移及创业处／香港01／科学网报道（11 座香港桥梁，GPR 98% 定位准确度，五级缺陷评级）。</li>
+    <li data-page-node-id="WpYApDADAOo8v8bKTXtCTW">VTC（2025）。人力更新报告 2025：建筑、土木工程及建设环境业。香港职业训练局。</li>
+    <li data-page-node-id="Y2fm53z4UuOuKzeHm3kyw2">Arcadis 凯谛思（2025）。2025 第一季度中国内地及香港季度建造成本汇编；香港建造业议会人力缺口预测。</li>
+    <li data-page-node-id="n1agQ89shUr2FOYBkdCCIk">World Economic Forum（2025）。The Future of Jobs Report 2025（经 INT6140 Lecture 4 引用）。</li>
+    <li data-page-node-id="J7t2qluNxoglaQuIQ7H2jJ">Christensen, C. The Innovator's Dilemma；Trist, E. (1981)、Emery, F. (1993) 社会技术系统理论（经 INT6140 Lecture 2–3 引用）。</li>
+    <li data-page-node-id="quwxNMwWfH8Gahx9MBDSue">U.S. Surgeon General（2022）。Workplace Mental Health and Well-Being Framework（经 INT6140 Lecture 7 引用）；Beckhard &amp; Harris 变革公式。</li>
+    <li data-page-node-id="57Bd0E3yBoicKZWn4VAnnk">NTSB（2023）。San Pedro Bay oil leak investigation — alert fatigue 与培训不足为致因；IBM, What is alert fatigue?</li>
+  </ol>
+</section>
+<footer data-page-node-id="t7HNEGPHbWcdNfJVhXl0vS">付佳琦 · 学号 11797658<br data-page-node-id="gdLjq2KtdKlSouPZt5fAAn">INT6140 个人 ePortfolio · 香港教育大学 · 2026</footer>
+</main>
+</div>
+
+
+</body></html>
